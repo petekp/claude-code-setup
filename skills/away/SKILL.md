@@ -29,7 +29,7 @@ List the threads of work the sources point to. Add **care work** on the user's o
 
 Rate each thread, citing its evidence:
 
-- **Clear**: the user wrote or approved it, you can quote them with a date, nothing newer replaced it, and the next step leaves nothing for them to decide.
+- **Clear**: the user wrote or approved it, you can quote them with a date, nothing newer replaced it, and the next step leaves nothing for them to decide. A user's approval of a direction does not settle matters of taste they have not seen, such as how a visual looks. Rate those partly clear and prepare 2 to 4 variants.
 - **Partly clear**: the destination is set, and the route has a choice the user should make, such as a design, a tradeoff or a scope. Work whose only evidence is old, or a plan the user never approved, is partly clear.
 - **Foggy**: it is unclear whether the project wants this at all. Your own ideas start here, or at partly clear when the evidence supports it.
 
