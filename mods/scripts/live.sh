@@ -6,7 +6,8 @@
 # plugin store, your hooks and your settings stay out of it, and a placeholder
 # API key: commands and panes work, but a prompt to the model fails. A mod's
 # store is keyed by the mod's name, not its folder, so a session on your own
-# config would write to the store your sessions use.
+# config would write to the store your sessions use. The session is not told
+# which Herdr terminal started it, so a mod cannot open panels there.
 #
 # Usage:
 #   live.sh start <mod-dir> [name]   start a session with the mod (name: the mod's folder)
@@ -21,7 +22,8 @@
 #   live.sh stop <name>              end the session
 #
 # Environment:
-#   LIVE_ENV   extra variables for the session, as "A=1 B=2"
+#   LIVE_ENV   extra variables for the session, as "A=1 B=2"; FORCE_HYPERLINK=0
+#              shows what a terminal without links shows
 #   LIVE_SIZE  terminal size, as "110x50" (default)
 #   LIVE_CWD   the session's folder (default: the current folder)
 
@@ -66,7 +68,7 @@ with open(path, "w") as f:
     tmux kill-session -t "$name" 2>/dev/null || true
     # Claude Code drops to 256 colors inside tmux unless told otherwise.
     tmux new-session -d -s "$name" -x "${size%x*}" -y "${size#*x}" -c "$cwd" \
-        "env CLAUDE_CONFIG_DIR='$config' ANTHROPIC_API_KEY=$key COLORTERM=truecolor CLAUDE_CODE_TMUX_TRUECOLOR=1 ${LIVE_ENV:-} claude; sleep 600"
+        "env -u HC_TERMINAL_ID -u HC_TERMINAL_SOCKET -u HC_SCOPE CLAUDE_CONFIG_DIR='$config' ANTHROPIC_API_KEY=$key COLORTERM=truecolor CLAUDE_CODE_TMUX_TRUECOLOR=1 ${LIVE_ENV:-} claude; sleep 600"
     "$0" wait "$name" 30
     ;;
 send)
