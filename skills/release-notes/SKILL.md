@@ -19,16 +19,20 @@ In this order:
 
 1. **One bold line on the effect users will notice most.** Name the effect, not the area: "Other mods' notes come back above your prompt", not "Fixes for the band".
 2. **A picture of the headline change** when it is visible. Reuse the before-and-after image from the PR that made the change when there is one.
-3. **Highlights.** Three to five bullets: the changes most users will run into. Each starts with a bold label of a few words, then one short sentence.
-4. **Also.** Every other change a user can notice, one bullet each, grouped under a bold heading per app or platform, with "Every app" first. Leave out a group with no changes.
-5. **Update.** The project's update steps, as the last release gave them, changed only where this release changes them.
-6. **Under the hood,** inside `<details><summary>Under the hood</summary>`, so it starts closed. One line per change that a technical user or contributor would want to know: the mechanism behind a change above, a fix with no visible effect, a changed file format or API. Link the issue or PR when there is one, and thank the person who reported it. Work that does not ship in the product, such as a video, a plan, or a refactor with no effect, stays out.
+3. **Highlights.** Three to five bullets: the changes most users will run into. Each starts with a bold label of a few words, then one or two short sentences.
+4. **Performance.** A section of its own whenever the release makes something faster or lighter, so readers see it is a priority. Give each gain a measured before and after, and say what was tested. Say so when a gain was measured only in a test and may not be felt.
+5. **Also.** Every other change a user can notice, one bullet each, grouped under a bold heading per app or platform, with "Every app" first. Leave out a group with no changes.
+6. **Security fixes.** A section of its own, outside the headline. Say what was wrong and what changed.
+7. **Update.** The project's update steps, as the last release gave them, changed only where this release changes them.
+8. **Under the hood,** inside `<details><summary>Under the hood</summary>`, so it starts closed. One line per change that a technical user or contributor would want to know: the mechanism behind a change above, a fix with no visible effect, a changed file format or API. Link the issue or PR when there is one, and thank the person who reported it. Work that does not ship in the product, such as a video, a plan, or a refactor with no effect, stays out.
 
-When nothing in a release is visible, say so in the first line, and keep only Update and Under the hood.
+When nothing in a release is visible, say so in the first line, and keep only Update, Under the hood, and Performance or Security fixes when there are any.
 
 ## Each item
 
-- **One line, one change.** Say what the user sees or does now. Add how it was before only when they could not recognize the change without it.
+- **One item, one change.** For something new, say what the user can do now.
+- **Start a fix with what went wrong,** and when it happened, so readers can tell whether it happened to them. "If an agent asked for your approval halfway through a very long reply, Inbox could miss it" tells them. "Questions in long replies no longer go missing" makes them guess. Check the trouble in the PR or issue, and leave it out when it only existed between releases.
+- **Make the reader or their agent the subject** where you can: "You have a few seconds to undo it", not "A closed row offers Undo for a few seconds, then leaves".
 - **Leave out a change nobody acts on or notices,** or move it under the hood.
 - **Put anything the user must do inside the item it belongs to,** such as "reopen the tab once". A step that applies to the whole release goes in Update.
 - **Use the names users see on screen:** button labels, tab names, and messages, quoted exactly. Name the place in plain words, such as "the terminal" or "the Codex tab". Code names and the project's own terms for its parts belong under the hood.
@@ -47,14 +51,14 @@ Not text to copy:
 
 ## Highlights
 
-- **Other mods' notes show again.** The band above the prompt shows the inbox's line, then other mods' notes under it.
+- **Other mods' notes show again.** If you ran another mod, the inbox's line above the prompt covered its notes. You now see both.
 - **Your commands copy.** A step the agent can't run, such as one on a phone plugged into your computer, copies its command when you press it.
 
 ## Also
 
 **Codex**
 
-- Updates stop breaking the Inbox tab. After this update, quit and reopen the ChatGPT app once.
+- If you updated the inbox while Codex was open, its tab stopped working. It now keeps working. After this update, quit and reopen the ChatGPT app once.
 
 ## Update
 
