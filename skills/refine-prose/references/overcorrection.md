@@ -9,8 +9,9 @@ OpenAI's GPT-5.4 system prompt says "Do not use incomplete sentences or
 abbreviations to avoid dense, cramped writing". Both agree: if you have to
 choose between short and clear, choose clear.
 
-The test for every cut: did the reader lose information or a connection? If
-yes, the cut was wrong, however much cleaner the result looks.
+After a cut, check that the reader still has the evidence, conditions and
+connections they need. Put back anything whose absence changes the meaning
+or weakens the writer's point.
 
 ## Compression into fragments and slogans
 

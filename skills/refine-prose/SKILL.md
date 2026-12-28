@@ -1,87 +1,72 @@
 ---
 name: refine-prose
 description: >-
-  Refine prose so it says what the writer means to a specific reader: cut the
-  text that should not exist, put the point first, state things literally,
-  remove the patterns that mark machine writing, and match the voice. Use
-  when drafting, revising, tightening, editing, proofreading, or reviewing
-  prose: essays, posts, emails, PR descriptions, docs, plans, reports,
-  comments, commit messages, UI strings. Also use for requests like "clean
+  Choose what a reader needs before drafting or editing. Cut whole points
+  that add nothing, lead with what matters, and use the reader's words.
+  Preserve the writer's meaning and voice. Use when drafting, revising,
+  tightening, editing, proofreading, or reviewing prose, including
+  essays, posts, emails, PR descriptions, docs, plans, reports, comments,
+  commit messages and UI strings. Also use for requests like "clean
   this up", "make it read better", "tighten this", "does this sound like
   AI", "de-slop", or "humanize". Not for code.
 ---
 
 # Refine prose
 
-Work from the reader's side. Ask what this reader needs in order to
-understand or decide, then remove everything that does not serve that.
+Decide what's worth saying before deciding how to say it.
 
-Most weak prose fails above the word level. It says things the reader did not
-need, in an order that hides the point, in phrasing chosen to sound like
-writing rather than to say something. Fix those in that order. Word-level
-tells come last and matter least.
+## Before you start
 
-One move covers most fixes: describe what is present, in literal words, with
-the person who did it named.
+Identify the reader and what they need. A teammate deciding whether
+to merge a change needs different details from someone learning to use it.
 
-## Before editing
+Respect the scope of the edit. In a draft, choose the points before writing.
+In a rewrite, reconsider what's there. For proofreading, preserve the content.
+In a review, report what to change and leave the text alone.
 
-Settle three things from the request or the text itself:
-
-- **The reader and what they will do with the text.** A busy engineer
-  deciding whether to merge reads differently from a friend receiving a
-  reply.
-- **Whose voice it is in.** Pete's own message or post: read
-  `~/.claude/skills/write-as-pete/VOICE.md` and apply it after the passes
-  below. Interface strings: read `~/.claude/skills/clean-copy/SKILL.md` for
-  what survives on a screen and how to report a batch. Anything else: the
-  default register under Voice.
-- **The mode.** Rewrite returns revised text. Review reports findings and
-  changes nothing. Draft writes new text, then applies the passes to it.
+For Pete's messages and posts, apply `~/.claude/skills/write-as-pete/VOICE.md`
+after the passes below. For interface strings, use
+`~/.claude/skills/clean-copy/SKILL.md` to decide what stays on screen and how
+to report a batch.
 
 Ask only when the answer would change the edit materially. Otherwise choose
 the reading a careful editor would choose and say so in one line.
 
-## Pass 1: Cut what should not exist
+## Pass 1: Choose what belongs
 
-Walk each section, paragraph, and sentence down these questions. Delete at
-the first one that fires. Do not polish text that should be gone.
+Ask what this reader would miss if you left a point out. Would they
+misunderstand something, make a different decision or lose a step they need?
+In a story or a personal note, would they lose a sense of the writer or
+what happened?
 
-1. **Would the reader have wondered this?** Text that answers a question
-   nobody had plants the question. A caption saying the preview is rendered
-   at the exact profile size makes the reader wonder whether it might not be.
-2. **Does something nearby already say it?** A caption under a clear label. A
-   summary after a short argument. A recap paragraph. A topic sentence that
-   restates the heading. A closing line that repeats the opening.
-3. **Does it rule out a failure instead of describing a behavior?** "This may
-   look slow but it is not." "Unlike the old cancel, this keeps your files."
-   A list of what the change will not do. That is the writer's memory of a
-   bug or a debate. The reader was not there and now has a worry they
-   arrived without.
-4. **Does it announce the text instead of being it?** "In this section we
-   will", "Here's the thing", "Let me walk through", "The rest of this post",
-   "It's worth noting that", "In short". Delete the announcement and let the
-   content stand.
-5. **Does it exist to sound like writing?** A quotable line. A punchline
-   closing a paragraph. A question answered in the next sentence. A metaphor
-   where a literal phrase was available. Replace it with the literal
-   statement, or delete it if the statement is already there.
+Start with the points that answer those questions. A fact can be accurate,
+specific and easy to read, yet still be beside the point. Cut it. Don't
+invent a benefit or a risk to make it sound important.
 
-When a cut leaves a stub, remove the container too: the empty hint prop, the
-one-line section, the transition into nothing.
+Suppose support checked the logs after an upload timed out and confirmed
+the file arrived. Tell the sender, "Your file arrived. You don't need to
+upload it again." In an incident report, explain how the logs confirmed it.
 
-Text stays when the reader cannot act without it: a consequence they need
-before choosing, a scope or compatibility fact they cannot see, what a blank
-state means and what to do next, a unit on a bare number, a condition on a
-claim, the connective that shows why one sentence follows another.
+Keep what the reader needs even if they wouldn't know to ask. Preserve
+required steps, risks, evidence and the conditions that make a claim true.
+Keep details the user explicitly requested. If they asked for a complete
+record, make the important parts easy to find in it.
 
-A concrete example, a specific observation, and the writer's own judgment
-also stay. They are what make prose read as a person's. Keep the judgment as
-a claim about this case ("we chose Postgres because we already run it"), not
-as a lesson or a moral ("boring wins"). When a draft has none of these, do
-not invent one, and do not hand back the summary as if it were the piece.
-Say the draft needs an example or a judgment from the writer and mark where
-it belongs.
+Now check each section, paragraph and sentence.
+
+- Cut repetition, including captions that repeat labels and summaries that
+  repeat a short argument.
+- Drop reassurances about problems the reader has no reason to expect.
+  Mention a past failure when it helps someone recognize a fix or act safely.
+- Delete announcements like "In this section we will" and "It's worth
+  noting that." Start with the point.
+- Cut a slogan, closing moral or decorative metaphor if it adds nothing.
+  When it contains a useful thought, state that thought directly.
+
+Remove any empty heading, caption or transition left by a cut. Preserve
+examples, observations and judgments that give the piece its point or its
+voice. If a claim needs support the writer hasn't supplied, flag the gap.
+Never make up the missing evidence.
 
 ## Pass 2: Put it in the reader's order
 
@@ -124,9 +109,9 @@ it belongs.
   available, use it. Keep a figure only when it explains something the
   literal phrase cannot, and use it once. A figure repeated through a
   section as its connective tissue has stopped explaining.
-- **The domain's own names.** No hyphen-stacked compounds, no coined nouns,
-  no label invented earlier in the text and reused as if the reader knew it.
-  If a new term is needed, define it once.
+- Use the reader's name for the thing. Write "your reply" for "the words
+  you sent." Keep the name consistent. Avoid invented labels and strings
+  of hyphenated words. Define an unfamiliar term once if the reader needs it.
 - **Describe what is present.** "It's not X, it's Y", "not just X but Y",
   "less like X and more like Y", "rather than merely X", and a list of what
   something is not all assert by ruling out a claim the reader never made.
@@ -184,9 +169,8 @@ a punchy ending to sound like him.
 
 **A piece the user will publish under their name.** Their voice, not the
 default register. Keep their stance, their examples, and their asides, and
-change only what fails a pass above. Where the draft has none of these, mark
-where one belongs: a bracketed placeholder is better than an invented scene
-or a generic summary.
+change only what fails a pass above. If a passage needs an example or judgment
+the writer hasn't supplied, mark where it belongs.
 
 **Someone else's draft.** Keep the choices that carry their meaning or
 personality, including an aside or an exclamation. Change only what fails a
@@ -205,7 +189,7 @@ on screen. Read each string next to the label, value, and button around it.
   passes.
 
 Never add facts, claims, examples, or feelings the source did not contain.
-A missing fact gets a visible placeholder. Refining a draft does not
+If a required fact is missing, mark the gap. Refining a draft does not
 authorize sending or posting it.
 
 [references/examples.md](references/examples.md) has before-and-after

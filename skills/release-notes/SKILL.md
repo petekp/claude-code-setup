@@ -1,79 +1,59 @@
 ---
 name: release-notes
-description: "Write release notes or a changelog entry that tell existing users what they will notice after updating, with the technical detail after it. Use when publishing a release, writing a changelog, or editing release notes."
+description: Write or edit release notes and changelog entries for existing users. Choose what they'll notice after updating and explain anything they need to do.
 ---
 
 # Release notes
 
-Write for someone who already uses the product. They want to know what will feel different after they update, and whether they have to do anything. Most read the first line and stop. Some scan the highlights. Few read further. Notes they can scan in seconds beat complete notes they skip.
+Decide what's worth saying before deciding how to say it.
 
-## Gather
+## Choose what belongs
 
-- List the changes since the last release, such as with `git log --oneline <last tag>..HEAD`. Read the PRs and issues they reference.
-- Read a change's diff when its commit subject doesn't make the user's experience clear. Describe only effects you can trace to a change.
-- Find the project's update steps and the apps or platforms it ships to. Look in its release doc, its README, and the last release's notes.
+Read the changes since the previous release. For an older release, compare its tag with the one before it. Use the PRs, issues and diffs to check what users experienced and what changed.
 
-## Shape
+Before drafting, picture someone using the product. What can they do now? Which annoyance went away? What do they need to know before they update?
 
-In this order:
+- Start with the changes that answer those questions. Several commits can fix one problem. Describe it once.
+- For each remaining detail, ask what someone would miss if you left it out. A change can be visible in every app and still be too minor to mention.
+- Leave out work that only affected unreleased builds. If you can't establish a benefit, don't invent one to justify a bullet.
+- Keep required actions, breaking changes and security fixes even when they affect few people. Check the release guide, README and previous update instructions for each app.
 
-1. **One bold line on the effect users will notice most.** Name the effect, not the area: "Other mods' notes come back above your prompt", not "Fixes for the band".
-2. **A picture of the headline change** when it is visible. Reuse the before-and-after image from the PR that made the change when there is one.
-3. **Highlights.** Three to five bullets: the changes most users will run into. Each starts with a bold label of a few words, then one or two short sentences.
-4. **Performance.** A section of its own whenever the release makes something faster or lighter, so readers see it is a priority. Give each gain a measured before and after, and say what was tested. Say so when a gain was measured only in a test and may not be felt.
-5. **Also.** Every other change a user can notice, one bullet each, grouped under a bold heading per app or platform, with "Every app" first. Leave out a group with no changes.
-6. **Security fixes.** A section of its own, outside the headline. Say what was wrong and what changed.
-7. **Update.** The project's update steps, as the last release gave them, changed only where this release changes them.
-8. **Under the hood,** inside `<details><summary>Under the hood</summary>`, so it starts closed. One line per change that a technical user or contributor would want to know: the mechanism behind a change above, a fix with no visible effect, a changed file format or API. Link the issue or PR when there is one, and thank the person who reported it. Work that does not ship in the product, such as a video, a plan, or a refactor with no effect, stays out.
+## Write for someone who uses the product
 
-When nothing in a release is visible, say so in the first line, and keep only Update, Under the hood, and Performance or Security fixes when there are any.
+Lead with what matters most to someone deciding whether to update. Weigh how often the problem occurs and what it costs the person. A small release may need just one sentence. Never pad a list or repeat the headline to fill a section.
 
-## Each item
+- For a fix, name the problem the reader would recognize and when it happened. "On iPhone, the keyboard used to cover Send. Now the button scrolls into view when you tap Reply."
+- Use familiar names. Write "your reply" for "the words you sent." Quote button labels, tabs and messages exactly.
+- Match the emphasis to the consequences. A convenience can take one line. Save warnings for risks people can act on, such as losing work during an upgrade.
+- Keep the facts that limit a claim. If a fix only works on one platform, name it. Link the issue or PR when it helps, and credit the person who reported the problem.
 
-- **One item, one change.** For something new, say what the user can do now.
-- **Start a fix with what went wrong,** and when it happened, so readers can tell whether it happened to them. "If an agent asked for your approval halfway through a very long reply, Inbox could miss it" tells them. "Questions in long replies no longer go missing" makes them guess. Check the trouble in the PR or issue, and leave it out when it only existed between releases.
-- **Make the reader or their agent the subject** where you can: "You have a few seconds to undo it", not "A closed row offers Undo for a few seconds, then leaves".
-- **Leave out a change nobody acts on or notices,** or move it under the hood.
-- **Put anything the user must do inside the item it belongs to,** such as "reopen the tab once". A step that applies to the whole release goes in Update.
-- **Use the names users see on screen:** button labels, tab names, and messages, quoted exactly. Name the place in plain words, such as "the terminal" or "the Codex tab". Code names and the project's own terms for its parts belong under the hood.
-- **Order items by how often users run into them.** A change everyone sees comes before an edge case. A removed feature or a change that breaks a workflow goes in Highlights, with what to do instead.
+## Arrange what remains
 
-## Check
+Put any step people must take before updating at the top. Say what to do if a feature they rely on has changed or gone away.
 
-Before publishing, give only the notes to a reader with no other context. Ask what they will notice after updating and whether they must do anything. Rewrite when either answer is wrong. When you have no way to hand the notes to a separate reader, skip this step and say so in your handoff.
+- Group related changes by app when it helps readers find their own. Skip empty headings. Reuse a before-and-after image from the PR when it shows the difference better than words.
+- Give performance improvements their own section. Name the action that got faster or used less memory. Give a measured before and after with the test conditions, or link to the comparison. Distinguish a simulator or benchmark from what users experienced.
+- Give security fixes a separate, visible section. Explain who was affected, what changed and what readers should do. Link the advisory when available.
+- Keep update steps easy to find. Preserve working commands from the previous release unless the steps changed. Put a step specific to one change with that change. Long per-app commands and troubleshooting can go in expandable sections.
+- Include technical details only when they help someone use or maintain the product. Use a closed `<details>` section titled "Under the hood" for those details. Keep required compatibility changes visible.
+
+If nothing changes for users, say so briefly and give any relevant update or security information.
 
 ## Example
 
-Not text to copy:
+Suppose a release saves unfinished replies, adds an arrow beside sent replies and requires people to reconnect their calendar. The arrow explains itself. Reconnecting the calendar matters even to someone who skips the rest.
 
 ```markdown
-**Other mods' notes come back above your prompt, and commands only you can run now copy to your clipboard.**
+**After updating, reconnect your calendar in Settings to keep getting reminders.**
 
-## Highlights
-
-- **Other mods' notes show again.** If you ran another mod, the inbox's line above the prompt covered its notes. You now see both.
-- **Your commands copy.** A step the agent can't run, such as one on a phone plugged into your computer, copies its command when you press it.
-
-## Also
-
-**Codex**
-
-- If you updated the inbox while Codex was open, its tab stopped working. It now keeps working. After this update, quit and reopen the ChatGPT app once.
-
-## Update
-
-- **Claude Code:** run `claude plugin marketplace update inbox`, then `claude plugin update inbox`, then `/reload-plugins` in any session that's already open.
-- **Codex:** run `codex plugin marketplace upgrade`, then `codex plugin add inbox@inbox`.
-
-<details>
-<summary>Under the hood</summary>
-
-- The band keeps what later mods draw in it (#4, reported by @fahadjibransheikh).
-- A command the agent asks you to run is marked as a terminal step, so it copies instead of going to the agent.
-- Codex deletes a plugin's old folder when it updates. The Codex server now loads the newest installed version after that, instead of failing with a module error.
-
-</details>
+- Unfinished replies are now saved.
 ```
+
+## Check
+
+Read each item without the commit list. Cut any line whose only purpose is to document that work happened.
+
+Before publishing, give only the notes to a reader with no other context. Ask what they will notice after updating and whether they must do anything. Rewrite when either answer is wrong. When you have no way to hand the notes to a separate reader, skip this step and say so in your handoff.
 
 ## Publishing
 

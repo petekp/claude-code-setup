@@ -1,8 +1,27 @@
 # Before and after
 
-Each example names the pass that fired. The rewrites keep every fact,
-condition, and judgment in the original; only the words that performed
-instead of stated are gone.
+Each example shows what to leave out and why. Preserve the facts that
+support the point and the conditions that limit it.
+
+## When to cut a whole point
+
+Suppose a clock appears beside an email scheduled for later. The help
+page explains how to tell whether the message has gone out.
+
+Before:
+
+> A clock icon appears adjacent to messages with a scheduled delivery time.
+
+In the release notes, omit the icon. If scheduling is new, write "You can
+now schedule an email to send later." If only the icon changed, cut the
+item.
+
+In help:
+
+> A clock next to your email means it hasn't been sent yet.
+
+Pass 1 comes before Pass 3. Making the sentence plainer helps only after
+you've decided where the information belongs.
 
 ## 1. Mannered metaphor in an engineering note
 
@@ -29,15 +48,16 @@ Before:
 > This isn't about speed. It's about trust. Fast, reliable, and predictable,
 > the new sync engine changes what teams can expect from a shared workspace.
 
+Suppose the team also supplied a test log showing that all offline edits
+arrived after the network came back.
+
 After:
 
-> The new sync engine finishes a save within a second and has not lost an
-> edit in three months of internal use. Teams can rely on it.
+> In our test, the app synced every offline edit when we reconnected.
 
-Pass 3, describe what is present. The original ruled out a claim nobody
-made, then listed three adjectives in place of the two facts that support
-them. Where the facts are not supplied, use a placeholder rather than an
-adjective.
+Passes 1 and 3. Without those results, drop the unsupported claims or ask
+the writer for evidence. The adjectives alone tell us nothing about speed
+or reliability.
 
 ## 3. Over-compressed update
 
@@ -47,12 +67,11 @@ Before:
 
 After:
 
-> We finished the auth migration in two days with no downtime, and no user
-> has reported a problem since.
+> We finished the auth migration in two days with no downtime.
 
 Overcorrection: the fragments dropped the connectives and turned an outcome
-into a slogan. "Users happy" was a claim beyond the evidence, so the rewrite
-states what was observed. "Boring wins" was a punchline, so it is gone.
+into a slogan. The draft gives no evidence for "Users happy", so the rewrite
+leaves it out. "Boring wins" was a punchline, so it is gone.
 
 ## 4. Scaffolding and chat residue in a PR description
 
@@ -66,16 +85,17 @@ Before:
 
 After:
 
-> Extracts the retry logic that was duplicated in three call sites into one
-> helper. Tests for each call site now cover the shared helper.
+> Three callers now share the same retry logic.
 
 Pass 1, announcement and residue. "Let me walk through", "First", "Second",
 "This is important because", and the closing offer were removed. "Updated
-the tests accordingly" said nothing, so it now says what the tests cover.
+the tests accordingly" leaves the reader guessing. Only describe coverage
+you can verify.
 
 ## 5. A caption that pre-empts a worry
 
-Before, under a Cancel upload button:
+Suppose the page already lists completed uploads under "Saved files."
+Here is the caption under Cancel upload.
 
 > Always keeps the files already transferred. Never wipes the folder like
 > the old cancel did.
@@ -84,9 +104,9 @@ After:
 
 > (cut)
 
-Pass 1, rules out a failure. The caption records a fixed bug. The reader did
-not know about the bug and now has a worry they arrived without. The button
-label already says what the button does.
+Pass 1. Omit the history of the bug. If people need to know which files
+they'll keep before they cancel, keep that part. "Files already uploaded
+will stay in the folder."
 
 ## 6. Hedge and reassure around a recommendation
 
@@ -96,15 +116,17 @@ Before:
 > truth probably lies somewhere in between. That said, I'd genuinely lean
 > toward the queue-based design here.
 
+Suppose the writer's test notes say events were lost during a deploy with
+the cron job and queued successfully with the other design.
+
 After:
 
-> Use the queue-based design. The cron approach drops events that arrive
-> during a deploy; the queue holds them.
+> I'd choose the queue. During the test deployment, the cron job dropped
+> incoming events. The queue kept them.
 
 Pass 3, preserve certainty. The writer had a reason and a recommendation.
-The hedges were manner, not uncertainty, so the rewrite commits. If the
-writer were actually unsure, the rewrite would say what is unknown and keep
-the recommendation conditional.
+Keep the writer's preference and its reason. If the writer is unsure,
+say what is unknown and keep the recommendation conditional.
 
 ## 7. Dense syntax in a design summary
 
