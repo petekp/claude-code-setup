@@ -20,7 +20,8 @@
 
 set -eu
 
-REPO_SKILLS=$(CDPATH='' cd "$(dirname "$0")/../skills" && pwd -P)
+SCRIPT_DIR=$(CDPATH='' cd "$(dirname "$0")" && pwd -P)
+REPO_SKILLS=$(dirname "$SCRIPT_DIR")/skills
 STORE=$HOME/.agents/skills
 CLAUDE_DIR=${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}
 CODEX_DIR=${CODEX_SKILLS_DIR:-$HOME/.codex/skills}
